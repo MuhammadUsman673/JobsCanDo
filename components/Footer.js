@@ -1,0 +1,152 @@
+// components/Footer.js
+'use client';
+
+import Image from 'next/image';
+
+export default function Footer() {
+  const navigationLinks = [
+    { name: 'Overview', href: '/overview' },
+    { name: 'Features', href: '/features' },
+    { name: 'Careers', href: '/careers' },
+    { name: 'Help', href: '/help' },
+    { name: 'Privacy', href: '/privacy' }
+  ];
+
+  const handleLinkClick = (href) => {
+    console.log('Navigating to:', href);
+    // Add your navigation logic here
+  };
+
+  const handleAppStore = () => {
+    console.log('Navigate to App Store');
+    // Add your App Store link here
+  };
+
+  const handleGooglePlay = () => {
+    console.log('Navigate to Google Play Store');
+    // Add your Google Play Store link here
+  };
+
+  const handleSocialClick = (platform) => {
+    console.log('Navigate to:', platform);
+    // Add your social media links here
+  };
+
+  return (
+    <footer className="w-full bg-gray-900 text-white py-8 px-6 md:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Footer Content */}
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 mb-8">
+          {/* Left Section - Logo, Description, and Navigation Links */}
+          <div className="flex-1 max-w-lg">
+            {/* Logo */}
+            <div className="mb-4">
+              <div className="relative w-12 h-12">
+                <Image 
+                  src="/logo.png" 
+                  alt="Logo" 
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+            
+            {/* Description */}
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              Our app is your all-in-one lifestyle app — designed to connect people, simplify routines, and create opportunities for everyone.
+            </p>
+            
+            {/* Navigation Links */}
+            <nav className="flex flex-wrap gap-4 md:gap-6">
+              {navigationLinks.map((link, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleLinkClick(link.href)}
+                  className="text-gray-300 hover:text-white transition-colors duration-300 text-sm"
+                >
+                  {link.name}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Right Section - App Download */}
+          <div className="w-full lg:w-auto">
+            <h3 className="text-white text-sm font-semibold mb-3">Get the app</h3>
+            <div className="flex flex-col gap-2 max-w-xs">
+              <button 
+                onClick={handleAppStore}
+                className="border border-gray-600 hover:border-gray-400 transition-all duration-300 rounded-lg overflow-hidden"
+              >
+                <div className="flex items-center px-3 py-2">
+                  <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="white">
+                    <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-400">Download on the</div>
+                    <div className="text-sm font-semibold text-white">App Store</div>
+                  </div>
+                </div>
+              </button>
+
+              <button 
+                onClick={handleGooglePlay}
+                className="border border-gray-600 hover:border-gray-400 transition-all duration-300 rounded-lg overflow-hidden"
+              >
+                <div className="flex items-center px-3 py-2">
+                  <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="white">
+                    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-400">GET IT ON</div>
+                    <div className="text-sm font-semibold text-white">Google Play</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Section - Copyright and Social Media */}
+        <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-sm">
+            © 2025 our website. All rights reserved.
+          </p>
+
+          {/* Social Media Icons */}
+          <div className="flex gap-4">
+            <button 
+              onClick={() => handleSocialClick('twitter')}
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+              aria-label="Twitter"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </button>
+
+            <button 
+              onClick={() => handleSocialClick('linkedin')}
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+              aria-label="LinkedIn"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </button>
+
+            <button 
+              onClick={() => handleSocialClick('facebook')}
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+              aria-label="Facebook"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
